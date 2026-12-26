@@ -1,0 +1,19 @@
+{
+  "name": "zotlit-pandoc",
+  "version": "1.0.0-beta.1",
+  "private": true,
+  "description": "The Pandoc engine for ZotLit: the built-in export and formatted citations and references. ZotLit reads it when the pack is installed.",
+  "license": "AGPL-3.0-or-later",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aidenlx/zotlit-pandoc"
+  },
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  },
+  "dependencies": {
+    "@zotlit/pandoc-pack-plugin": "https://packages.zotlit.com/pandoc-pack-plugin/812f78fa13dacbf0437b58d8f6a7e8318cd88469.tgz"
+  },
+  "packageManager": "pnpm@12.3.4"
+}

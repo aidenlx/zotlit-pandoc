@@ -1,0 +1,13 @@
+{
+  "id": "zotlit-pandoc",
+  "name": "ZotLit Pandoc Pack",
+  "version": "1.0.0-beta.1",
+  "minAppVersion": "1.16.2",
+  "description": "The Pandoc engine for ZotLit: the built-in export and formatted citations and references. ZotLit reads it when the pack is installed.",
+  "author": "AidenLx",
+  "authorUrl": "https://github.com/aidenlx",
+  "fundingUrl": {
+    "GitHub Sponsor": "https://github.com/sponsors/aidenlx"
+  },
+  "isDesktopOnly": true
+}

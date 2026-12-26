@@ -1,0 +1,260 @@
+ZotLit
+Copyright (C) 2022-present AidenLx
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU Affero General Public License for more details.
+
+You should have received a copy of the GNU Affero General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+ZotLit and the ZotLit logos are trademarks of AidenLx. Under section 7(e)
+of the GNU Affero General Public License, this license grants no rights to
+use them. TRADEMARKS.md states how you can use them.
+
+=========================================================================
+
+This project contains code derived from the following AGPL-3.0-licensed
+projects by the Corporation for Digital Scholarship:
+
+  Zotero — https://github.com/zotero/zotero
+  Zotero Utilities — https://github.com/zotero/utilities
+  Zotero Reader — https://github.com/zotero/reader
+  Zotero Note Editor — https://github.com/zotero/note-editor
+  Zotero Data Server — https://github.com/zotero/dataserver
+
+  Copyright (C) Corporation for Digital Scholarship
+  Licensed under the GNU Affero General Public License, version 3.
+
+Derived files include (non-exhaustive):
+
+  packages/db/src/lib/zt-csl-item.ts    — itemToCSLJSON algorithm
+  packages/db/src/lib/zt-csl-name.ts    — parseParticles algorithm
+  packages/db/src/lib/zt-extra-to-csl.ts — extraToCSL algorithm
+  packages/db/src/lib/zt-annot-pos.ts   — annotation position schemas
+  packages/db/src/lib/zt-color.ts       — annotation color palettes
+  packages/db/src/lib/zt-uri.ts         — Item URI and slugify rules
+  packages/db/src/lib/zt-note-mark.ts   — note markup handling
+  packages/search-tokenizer/src/record.rs — creator name formatting and the
+                                          languageToISO6391 algorithm
+  packages/zotero-types/src/typings/    — consumed Zotero host API declarations
+  packages/zotero-types/src/keys.ts     — object key validation
+  packages/zotero-types/src/uri.ts      — zotero:// link building
+  packages/zotero-types/src/date.ts     — Zotero.Date.isMultipart
+                                          (chrome/content/zotero/xpcom/utilities/date.js)
+  packages/zotero-compat/src/multipart-date.ts — Zotero.Date.strToMultipart
+                                          (chrome/content/zotero/xpcom/utilities/date.js)
+  packages/zotero-compat/src/date-locale.ts — Zotero.Date.init and resolveLocale
+                                          (chrome/content/zotero/xpcom/utilities/date.js,
+                                          chrome/content/zotero/xpcom/utilities_internal.js)
+  packages/zotero-compat/src/charset.ts — Zotero.CharacterSets.toCanonical and its label list
+                                          (chrome/content/zotero/xpcom/data/cachedTypes.js)
+  packages/zotero-compat/src/isbn.ts    — cleanISBN, hyphenateISBN and the ISBN rule of setField
+                                          (chrome/content/zotero/xpcom/utilities/utilities.js,
+                                          chrome/content/zotero/xpcom/utilities_internal.js,
+                                          chrome/content/zotero/xpcom/data/item.js)
+  packages/zotero-compat/src/isbn.test.ts — the cleanISBN cases of the utilities test
+                                          (chrome/content/zotero/xpcom/utilities/test/tests/utilitiesTest.js)
+  packages/zotero-compat/src/multipart-date.test.ts — the cases of the date tests
+                                          (chrome/content/zotero/xpcom/utilities/test/tests/dateTest.js,
+                                          test/tests/dateTest.js,
+                                          test/tests/utilities_internalTest.js)
+  packages/zotero-compat/src/note.test.ts — the cases of the noteToTitle test
+                                          (chrome/content/zotero/xpcom/utilities/test/tests/utilities_itemTest.js)
+  packages/zotero-compat/src/sql-date.test.ts — the date cases of the item test
+                                          (test/tests/itemTest.js)
+  packages/zotero-compat/src/field-value.ts — the field value, name and single-line rules
+                                          (chrome/content/zotero/xpcom/data/item.js,
+                                          chrome/content/zotero/xpcom/data/itemFields.js,
+                                          chrome/content/zotero/xpcom/data/creators.js,
+                                          chrome/content/zotero/xpcom/data/tags.js,
+                                          chrome/content/zotero/xpcom/data/dataObject.js)
+  packages/zotero-compat/src/field-value.test.ts — the cases of the item and tags tests
+                                          (test/tests/itemTest.js, test/tests/tagsTest.js)
+  packages/zotero-compat/src/annotation.ts — the annotation setters and the default colour
+                                          (chrome/content/zotero/xpcom/data/item.js,
+                                          chrome/content/zotero/xpcom/annotations.js)
+  packages/zotero-compat/src/annotation.test.ts — the default colour case of the item test
+                                          (test/tests/itemTest.js)
+  packages/zotero-compat/src/attachment.ts — the attachment path and lastRead rules of fromJSON
+                                          (chrome/content/zotero/xpcom/data/item.js)
+  packages/zotero-compat/src/attachment.test.ts — the attachment cases of the item test
+                                          (test/tests/itemTest.js)
+  packages/zotero-compat/src/note.ts    — note wrapper, noteToTitle and unescapeHTML
+                                          (chrome/content/zotero/xpcom/data/item.js,
+                                          chrome/content/zotero/xpcom/utilities/utilities_item.js,
+                                          chrome/content/zotero/xpcom/utilities/utilities.js)
+  packages/zotero-compat/src/sql-date.ts — Zotero.Date.isoToDate and dateToSQL, and the
+                                          access date and item date rules of fromJSON
+                                          and setField
+                                          (chrome/content/zotero/xpcom/utilities/date.js,
+                                          chrome/content/zotero/xpcom/data/item.js)
+  packages/db/src/replica/normalize.ts and writer.ts
+                                        — Zotero.Item.prototype.fromJSON and the item save
+                                          (chrome/content/zotero/xpcom/data/item.js,
+                                          chrome/content/zotero/xpcom/data/creators.js,
+                                          chrome/content/zotero/xpcom/data/tags.js,
+                                          chrome/content/zotero/xpcom/data/collection.js,
+                                          chrome/content/zotero/xpcom/data/dataObject.js)
+  packages/db/src/replica/sync-store.ts — the lastRead synced setting of a group attachment
+                                          (chrome/content/zotero/xpcom/attachmentReadObserver.js)
+
+Each entry names the upstream algorithm that the file derives from. Each entry
+with a source path derives from that path in zotero/zotero at commit 213b0d7d7.
+The source files carry no provenance comments.
+
+This project also contains verbatim copies of three data files of zotero/zotero,
+an extract of its locale files, all pinned in
+packages/zotero-compat/zotero-client/provenance.json, and the modules generated
+from them:
+
+  packages/zotero-compat/zotero-client/app/assets/multilocale.txt
+                                          — the locales that Zotero ships
+  packages/zotero-compat/zotero-client/chrome/content/zotero/xpcom/isbn.js
+                                          — the ISBN registrant ranges
+  packages/zotero-compat/zotero-client/resource/schema/dateFormats.json
+                                          — the month names of each locale
+  packages/zotero-compat/zotero-client/day-suffixes.json
+                                          — the date.daySuffixes entry of each
+                                          chrome/locale/*/zotero/zotero.properties
+  packages/zotero-compat/src/isbn-ranges.ts, packages/zotero-compat/src/date-formats.ts
+                                          — generated by scripts/generate-client-data.ts
+
+=========================================================================
+
+This project contains a verbatim copy of three modules from Zotero's fork of
+PDF.js, pinned to zotero/pdf.js f57fc80d1c07e4cdc50a767ae0b500b5272123b4
+(zotero/reader 132bb787937a540a09513415fd507654eb0e88f9, zotero/zotero
+22f08d1ceddc8bad5718b3bc6eee9d3ae5dccc2c):
+
+  packages/pdf-structure/src/vendor/structure.js
+  packages/pdf-structure/src/vendor/page-label.js
+  packages/pdf-structure/src/vendor/util.js
+
+  src/core/module/ lives in zotero/pdf.js, an Apache-2.0 submodule of the
+  AGPL-3.0 zotero/reader, so those files are licensed under the Apache
+  License, Version 2.0. A copy of the License is available at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+  structure.js additionally carries Mozilla's bidi.js inline, under its own
+  Apache-2.0 notice:
+
+    Copyright 2012 Mozilla Foundation
+
+  Each file repeats this notice and its pinned commits in its header.
+
+=========================================================================
+
+This project uses a build of pdf.js-zotlit, ZotLit's fork of Mozilla PDF.js
+(https://github.com/mozilla/pdf.js), based on PDF.js v6.5.438. It is the
+package @zotlit/pdfjs, at the address that pnpm-workspace.yaml names. ZotLit
+Reader contains this build, and the Reader Pack contains its worker and
+data files.
+
+  Copyright Mozilla Foundation
+  Licensed under the Apache License, Version 2.0. A copy of the License is
+  in the file LICENSE of the package.
+
+  The fork modifies PDF.js. The file provenance.json of the package records
+  the fork commit and tag, each patch, and every modified file.
+
+  The Reader Pack holds these files of the build, each under its own
+  licence, in the licence files beside them in the package:
+
+    JBIG2 decoder (PDFium)   dist/wasm/LICENSE_JBIG2, LICENSE_PDFJS_JBIG2
+    OpenJPEG                 dist/wasm/LICENSE_OPENJPEG, LICENSE_PDFJS_OPENJPEG
+    Foxit standard fonts     dist/standard_fonts/LICENSE_FOXIT
+    Liberation fonts         dist/standard_fonts/LICENSE_LIBERATION
+    Adobe CMaps              dist/cmaps/LICENSE
+
+  The QCMS colour library of the build (dist/wasm) carries its own licence
+  in LICENSE_QCMS and LICENSE_PDFJS_QCMS beside it.
+
+=========================================================================
+
+This project contains a table of Chinese character variants, generated from the
+dictionaries TSCharacters, STCharacters, TWVariants and HKVariants of OpenCC
+(https://github.com/BYVoid/OpenCC), at commit
+553a89715de7a5dabcd5706b8987179e7fe82eec:
+
+  packages/search-tokenizer/src/chinese-variants.json
+                    — generated by packages/shared/scripts/generate-variants.ts
+
+  Copyright BYVoid and the OpenCC contributors
+  Licensed under the Apache License, Version 2.0. A copy of the License is
+  available at http://www.apache.org/licenses/LICENSE-2.0
+
+=========================================================================
+
+This project contains an unmodified upstream schema copy. Its folder's
+provenance.json records the upstream commit.
+
+  packages/zotero-types/zotero-schema/schema.json
+    from zotero/zotero-schema — https://github.com/zotero/zotero-schema
+    Copyright (C) Corporation for Digital Scholarship
+
+=========================================================================
+
+The following files of this project are also available under the MIT
+License (https://spdx.org/licenses/MIT.html). ZotLit Cloud keeps copies of
+them for its api contract and its machine module, which are licensed under
+the MIT License. You can use each of these files under the GNU Affero General
+Public License, as stated above, or under the MIT License.
+
+  packages/config/src/worker/regex.ts
+  packages/config/src/worker/regex.test.ts
+  packages/plugin-kernel/src/worker/machine/machine.ts
+  packages/plugin-kernel/src/worker/machine/machine.test.ts
+  packages/plugin-kernel/src/worker/machine/replay.ts
+  packages/plugin-kernel/src/worker/machine/replay.test.ts
+
+  Copyright (C) 2022-present AidenLx
+
+=========================================================================
+
+This project also contains code derived from Mozilla web-ext:
+
+  apps/zotero/scripts/dev-server/remote-firefox.ts
+  apps/zotero/scripts/dev-server/rdp-client.ts
+
+  Licensed under the Mozilla Public License 2.0 (MPL-2.0).
+  See SPDX headers in those files for details.
+
+=========================================================================
+
+The main.js of the ZotLit plugin embeds two scripts that run in a Web Worker:
+the online library Worker and the Temporal polyfill. Each starts with the
+licences of the third-party packages that it bundles, generated by the build
+(packages/scripts/lib/shell/worker-notices.ts), with the legal comments of the
+bundled code. A package that ships no licence file takes it from licences/,
+for the version that licences/manifest.json names:
+
+  licences/sqlite-wasm-LICENSE.md — @sqlite.org/sqlite-wasm (Apache-2.0)
+
+The worker.mjs of the Cloud Replica Build (apps/cloud-replica/scripts/pack.ts)
+starts with the same generated licences. The build also holds this NOTICE, the
+LICENSE of this project, and NOTICE.sqlite-engine, a copy of
+packages/search-tokenizer/NOTICE for the Unicode tables in sqlite-engine.wasm.
+
+=========================================================================
+
+The Fixture contains third-party copies and adaptations of Sakima's song,
+written by Ursula Nafula and illustrated by Peris Wachuka. These assets are
+licensed under CC BY 4.0 and are outside ZotLit's AGPL-3.0-or-later license
+grant. Full provenance, checksums, and modification records are in:
+
+  packages/scripts/lib/fixture/assets/sakimas-song/NOTICE.md
+
+The Fixture also contains a copy of Why Most Published Research Findings Are
+False, written by John P. A. Ioannidis and published by PLOS. This asset is
+licensed under the Creative Commons Attribution License and is outside ZotLit's
+AGPL-3.0-or-later license grant. Full provenance and its checksum are in:
+
+  packages/scripts/lib/fixture/assets/ioannidis-2005/NOTICE.md
